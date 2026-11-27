@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import ProfileCard from './ProfileCard';
+import LetterGlitch from './LetterGlitch';
 import '../styles.css';
 
 const projects = [
@@ -124,6 +125,25 @@ function App() {
   };
 
   return <>
+    <div className="site-background" aria-hidden="true">
+      <LetterGlitch
+        glitchColors={theme === 'dark' ? ['#b6f36a', '#0a84ff'] : ['#527c32', '#0a84ff']}
+        baseColor={theme === 'dark' ? '#d9e5dc' : '#52635a'}
+        fontSize={14}
+        spacing={0.6}
+        density={0.48}
+        baseOpacity={0.1}
+        glitchAmount={0.3}
+        speed={0.55}
+        flow={0.5}
+        edgeFade={0.18}
+        centerFade={0.32}
+        cursorRadius={140}
+        dpr={1.25}
+        clickEffect="none"
+        intro
+      />
+    </div>
     <header className="topbar flex items-center">
       <a className="brand" href="#home" aria-label="Tristan Obeso home"><span className="brand-mark">T<span>O</span></span><span className="brand-name">TRISTAN OBESO</span></a>
       <nav className="main-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
