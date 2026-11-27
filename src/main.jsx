@@ -199,7 +199,7 @@ function App() {
       </section>
 
       <section className="work section-wrap" id="work">
-        <div className="section-heading"><div><p className="eyebrow">SELECTED MISSIONS / 2024—26</p><h2>Work gallery<span>.</span></h2></div><p className="section-note">A few worlds I’ve helped bring to life.<br/>Concept, craft, and a little code.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">SELECTED PROJECTS / 2024—26</p><h2>Projects<span>.</span></h2></div><p className="section-note">Systems and concepts<br/>built with care and curiosity.</p></div>
         <div className="gallery" aria-live="polite">
           <div className="gallery-rail" aria-label="Project selection">
             {projects.map((item, index) => <button key={item.name} className={`rail-card rail-${['one','two','three'][index]}`} onClick={() => setActiveSlide(index)} aria-label={`Show ${item.name} project`} aria-pressed={index === activeSlide}><span className="rail-art"><b>{item.word}</b><i>{item.tags}</i></span></button>)}
