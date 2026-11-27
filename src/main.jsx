@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import ProfileCard from './ProfileCard';
 import '../styles.css';
 
 const projects = [
@@ -133,7 +134,24 @@ function App() {
       <section className="hero">
         <div className="hero-stage">
           <div className="hero-copy"><h1>Hi, I&apos;m<br/>Tristan Menver<br/>Neil E. Obeso</h1><p className="hero-description">I turn curious ideas into thoughtful digital experiences — with a player’s instinct for discovery and a builder’s eye for detail.</p><div className="hero-actions"><a className="primary-link" href="#work">Explore my work <span>↓</span></a><a className="resume-link" href="/resume.pdf" download="Tristan-Obeso-Resume.pdf">Resume <span>↓</span></a></div></div>
-          <div className="portrait-stage"><img className="portrait-photo" src="/images/tristan-obeso.png" alt="Portrait of Tristan Obeso"/><div className="portrait-grid"/><div className="portrait-halo"/></div>
+          <ProfileCard
+            className="portrait-profile-card"
+            name="Tristan Obeso"
+            title="Creative Developer"
+            handle="tristanobeso"
+            status=""
+            contactText="Let’s talk"
+            avatarUrl="/images/tristan-obeso.png"
+            theme={theme}
+            holo={0.55}
+            glare={0.35}
+            tiltStrength={9}
+            parallax={6}
+            radius={20}
+            enableTilt
+            intro
+            onContactClick={() => setChatOpen(true)}
+          />
           <span className="hero-outline" aria-hidden="true">TRISTAN</span>
         </div>
       </section>
