@@ -5,7 +5,7 @@ import LetterGlitch from './LetterGlitch';
 import '../styles.css';
 
 const projects = [
-  { name: 'Northstar', type: '01 / BRAND IDENTITY · E-COMMERCE', description: 'A calm, considered digital storefront for objects made to stay.', word: 'northstar', lineOne: 'Find your', lineTwo: 'own north.', tags: 'OBJECTS FOR SLOWER LIVING', year: 'EST. 2025' },
+  { name: 'SKEDYUL', type: '01 / ACADEMIC SCHEDULING · WEB & ANDROID', description: 'A scheduling system for CTU Main Campus’s College of Computer, Information and Communications Technology. It helps chairpersons assign faculty loads and build class schedules while catching overloads and conflicts before saving.', word: 'SKEDYUL', tags: 'LARAVEL · POSTGRESQL · ANDROID', year: 'CTU MAIN CAMPUS', image: '/images/skedyul-preview.png', url: 'https://skedyul-production-jblkxy.laravel.cloud/', stack: 'Laravel · PostgreSQL on Supabase · Android app', details: ['Checks faculty subject assignments against a 30-hour weekly teaching limit.', 'Blocks schedule overlaps across teachers, rooms and sections for morning and evening classes.', 'Routes drafts to the Dean for approval or revision; faculty view approved loads and schedules and receive change notifications.', 'Provides role-based access for administrators, the Dean, chairpersons and faculty, plus PDF and Excel reports.', 'Evaluated by college respondents against ISO/IEC 25010:2023.'] },
   { name: 'Fieldnotes', type: '02 / DIGITAL PRODUCT · DEVELOPMENT', description: 'A friendly garden journal built to help small ideas take root.', word: 'fieldnotes', lineOne: 'Good things', lineTwo: 'grow here.', tags: 'A COMMUNITY GARDEN JOURNAL', year: 'EST. 2024' },
   { name: 'Signal', type: '03 / PRODUCT DESIGN · INTERACTION', description: 'A focused listening experience that makes finding new music feel like play.', word: 'signal', lineOne: 'Find your', lineTwo: 'frequency.', tags: 'TUNE IN · DISCOVER MORE', year: 'CONCEPT / 2026' },
 ];
@@ -45,11 +45,10 @@ const certifications = [
 const workshopLink = 'https://luma.com/watp40f7?fbclid=IwY2xjawVaT_ZleHRuA2FlbQIxMABwZG9mBWJyaWQRMVkxR2daNUFYS3hkeVdBM3RzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEf2WsI0-_0kQepfDTaKEMf_vseSVSbNW1H3lNJyASoqpjrIdf8qZU2mYj-UwE_aem_KTEPTvYfyN1w_vdA22Pvgw&tk=LFpEIZ&utm_id=97758_v0_s00_e0_tv2';
 
 function ProjectVisual({ project, index }) {
-  return <div className="project-visual">
+  return <div className={`project-visual${project.image ? ' project-visual-image' : ''}`}>
+    {project.image && <img className="project-screenshot" src={project.image} alt={`${project.name} faculty scheduling system homepage`} loading="lazy"/>}
     <div className="visual-top"><span>CASE STUDY / {String(index + 1).padStart(3, '0')}</span><span>{project.type.split(' / ')[1]}</span></div>
-    <div className="northstar-word">{project.word}<span>®</span></div>
-    <div className="northstar-copy">{project.lineOne}<br/><em>{project.lineTwo}</em></div>
-    <div className="northstar-sun"/>
+    {!project.image && <><div className="northstar-word">{project.word}<span>®</span></div><div className="northstar-copy">{project.lineOne}<br/><em>{project.lineTwo}</em></div><div className="northstar-sun"/></>}
     <div className="visual-foot"><span>{project.tags}</span><span>{project.year}</span></div>
   </div>;
 }
@@ -207,7 +206,7 @@ function App() {
           </div>
           <article className="featured-project" data-active-slide={activeSlide}>
             <ProjectVisual key={activeSlide} project={project} index={activeSlide}/>
-            <div className="project-info"><div><p className="project-kicker">{project.type}</p><h3 className="project-title">{project.name}</h3><p className="project-description">{project.description}</p></div><a className="project-arrow" href="#contact" aria-label={`Discuss a project like ${project.name}`}>↗</a></div>
+            <div className="project-info"><div className="project-copy"><p className="project-kicker">{project.type}</p><h3 className="project-title">{project.name}</h3><p className="project-description">{project.description}</p>{project.details && <ul className="project-details">{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>}{project.stack && <p className="project-stack"><strong>Built with</strong> {project.stack}</p>}</div><div className="project-actions">{project.url && <a className="project-live-link" href={project.url} target="_blank" rel="noreferrer">Visit live system <span aria-hidden="true">↗</span></a>}<a className="project-arrow" href="#contact" aria-label={`Discuss ${project.name}`}>↗</a></div></div>
           </article>
           <div className="gallery-controls"><div className="gallery-dots" aria-label="Choose project">{projects.map((item, index) => <button key={item.name} className={`gallery-dot ${index === activeSlide ? 'active' : ''}`} onClick={() => setActiveSlide(index)} aria-label={`Show project ${index + 1}: ${item.name}`} aria-current={index === activeSlide ? 'true' : undefined}/>)}</div><span className="gallery-count"><b>{String(activeSlide + 1).padStart(2, '0')}</b> / 03</span><div className="gallery-arrows"><button onClick={() => stepSlide(-1)} aria-label="Previous project">←</button><button onClick={() => stepSlide(1)} aria-label="Next project">→</button></div></div>
         </div>
