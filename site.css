@@ -266,3 +266,21 @@ body:after{right:0;border-left:1px solid var(--line)}
 .section-page-title{font:600 clamp(34px,4vw,47px)/1 var(--display);letter-spacing:-.06em;margin:0}
 .section-page-title span{color:var(--accent)}
 @media(max-width:520px){.brand-name{display:none}.main-nav a{padding:6px 5px;font-size:9px}}
+
+/* Center the About panel and present skills as a compact chip collection. */
+.about{width:min(1160px,calc(100% - 48px));margin:128px auto 0;justify-content:center}
+.profile-card.about-profile-card{justify-self:center}
+.skills-collection{display:flex;flex-direction:column;gap:18px;padding:24px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}
+.language-grid{display:flex;flex-wrap:wrap;gap:8px}
+.language-grid:before{content:"Languages";flex:0 0 100%;margin:0 0 2px;color:var(--muted);font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.language-card{min-height:0;flex-direction:row;justify-content:flex-start;gap:0;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--bg);box-shadow:none}
+.language-logo{display:none}
+.language-card h3{font:500 12px var(--body);color:var(--ink)}
+.skill-groups{display:flex;flex-direction:column;gap:18px}
+.skill-group{display:flex;flex-direction:column;gap:8px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.skill-group h3{color:var(--muted);font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.skill-pills{gap:8px}
+.skill-pill{min-height:32px;padding:5px 12px;border-color:var(--line);background:var(--bg);color:var(--ink);font:12px var(--body);box-shadow:none}
+.skill-icon{display:none}
+@media(max-width:760px){.about{width:calc(100% - 32px);margin-top:106px}}
+@media(max-width:520px){.about{width:calc(100% - 24px);margin-top:86px;padding:30px 20px}.skills-collection{padding:16px;border-radius:20px}}
