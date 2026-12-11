@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import ProfileCard from './ProfileCard';
 import LetterGlitch from './LetterGlitch';
-import JellyRadio from './JellyRadio';
 import '../styles.css';
 
 const projects = [
@@ -64,17 +63,40 @@ function ContactLogo({ type }) {
   return <span className={`contact-logo contact-logo-${type}`} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{type === 'phone' ? <path d="M7 3h3l1.2 4-2 1.6a15 15 0 0 0 6.2 6.2l1.6-2 4 1.2v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 6a2 2 0 0 1 2-3Z"/> : <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></>}</svg></span>;
 }
 
+function getCurrentPage() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/projects') return 'projects';
+  if (path === '/about') return 'about';
+  return 'home';
+}
+
 function App() {
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('portfolio-theme') ?? 'dark'; }
     catch { return 'light'; }
   });
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [page, setPage] = useState(() => getCurrentPage());
   const [chatOpen, setChatOpen] = useState(false);
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [message, setMessage] = useState('');
-  const project = projects[activeSlide];
+
+  const navigateTo = (event, path) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    window.history.pushState({}, '', path);
+    setPage(getCurrentPage());
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setPage(getCurrentPage());
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -103,7 +125,7 @@ function App() {
       observer.observe(target);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [page]);
 
   useEffect(() => {
     if (!chatOpen) return undefined;
@@ -116,7 +138,6 @@ function App() {
     };
   }, [chatOpen]);
 
-  const stepSlide = (step) => setActiveSlide((current) => (current + step + projects.length) % projects.length);
   const sendMessage = (event) => {
     event.preventDefault();
     const subject = `Portfolio message from ${senderName}`;
@@ -145,20 +166,21 @@ function App() {
       />
     </div>
     <header className="topbar flex items-center">
-      <a className="brand" href="#home" aria-label="Tristan Obeso home"><span className="brand-mark">T<span>O</span></span><span className="brand-name">TRISTAN OBESO</span></a>
-      <nav className="main-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <a className="brand" href="/" onClick={(event) => navigateTo(event, '/')} aria-label="Tristan Obeso home"><span className="brand-mark">T<span>O</span></span><span className="brand-name">TRISTAN OBESO</span></a>
+      <nav className="main-nav" aria-label="Main navigation"><a href="/" onClick={(event) => navigateTo(event, '/')} aria-current={page === 'home' ? 'page' : undefined}>Home</a><a href="/projects" onClick={(event) => navigateTo(event, '/projects')} aria-current={page === 'projects' ? 'page' : undefined}>Projects</a><a href="/about" onClick={(event) => navigateTo(event, '/about')} aria-current={page === 'about' ? 'page' : undefined}>About</a><a href="#contact">Contact</a></nav>
       <div className="nav-actions flex items-center"><button className="theme-toggle" type="button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} aria-pressed={theme === 'light'}><span className="theme-icon" aria-hidden="true">{theme === 'dark' ? '☼' : '☾'}</span></button><button className="hire-button" type="button" onClick={() => setChatOpen(true)}>Let’s talk</button></div>
     </header>
 
     <main id="home">
-      <section className="hero">
+      {page === 'home' && <section className="hero">
         <div className="hero-stage">
           <div className="hero-copy"><h1>Tristan</h1></div>
           <span className="hero-outline" aria-hidden="true">TRISTAN</span>
         </div>
-      </section>
+      </section>}
 
-      <section className="about section-wrap" id="about"><ProfileCard
+      {page === 'about' && <>
+        <section className="about section-wrap" id="about"><ProfileCard
         className="about-profile-card"
         name="Tristan"
         title="Creative Developer"
@@ -175,61 +197,37 @@ function App() {
         enableTilt
         intro
         onContactClick={() => setChatOpen(true)}
-      /><div className="about-content"><h2>A little about <em>me.</em></h2><p className="about-full-name">Tristan Menver Neil E. Obeso</p><p>I am a Bachelor of Science in Information Systems student at Cebu Technological University Main Campus, graduating in 2027. I enjoy building practical software, from full-stack web platforms to mobile apps and AI-integrated systems. In team projects, I work across the development lifecycle, contribute to planning and documentation, and focus on delivering useful solutions.</p><p>Outside of development, I enjoy working out, playing games, hiking, jogging, and reading manhwa.</p></div></section>
-      <div className="about-actions section-wrap"><a className="primary-link" href="#work">Explore my work <span>↓</span></a><a className="resume-link" href="/Tristan_Obeso_Resume.pdf" download="Tristan_Obeso_Resume.pdf">Download resume <span>↓</span></a></div>
-
-      <section className="skills-section section-wrap" id="skills">
+      /><div className="about-content"><h1>A little about <em>me.</em></h1><p className="about-full-name">Tristan Menver Neil E. Obeso</p><p>I am a Bachelor of Science in Information Systems student at Cebu Technological University Main Campus, graduating in 2027. I enjoy building practical software, from full-stack web platforms to mobile apps and AI-integrated systems. In team projects, I work across the development lifecycle, contribute to planning and documentation, and focus on delivering useful solutions.</p><p>Outside of development, I enjoy working out, playing games, hiking, jogging, and reading manhwa.</p></div></section>
+        <div className="about-actions section-wrap"><a className="primary-link" href="/projects" onClick={(event) => navigateTo(event, '/projects')}>Explore my work <span>↓</span></a><a className="resume-link" href="/Tristan_Obeso_Resume.pdf" download="Tristan_Obeso_Resume.pdf">Download resume <span>↓</span></a></div>
+        <section className="skills-section section-wrap" id="skills">
         <div className="section-heading"><div><p className="eyebrow">TOOLS IN MY TOOLKIT</p><h2>Technical skills<span>.</span></h2></div><p className="section-note">Languages, frameworks,<br/>and ways I like to build.</p></div>
         <div className="language-grid" aria-label="Programming languages">
           {languages.map((language) => <article className="language-card" key={language.name}><div className="language-logo"><img src={`https://cdn.simpleicons.org/${language.icon}/${language.color}`} alt={`${language.name} logo`} loading="lazy"/></div><h3>{language.name}</h3></article>)}
         </div>
         <div className="skill-groups">{skillGroups.map((group) => <article className="skill-group" key={group.title}><h3>{group.title}</h3><div className="skill-pills">{group.items.map((item) => <span className="skill-pill" key={item.name}><span className="skill-icon" aria-hidden="true"><span className="skill-icon-fallback">{item.mark}</span>{item.icon && <img className="skill-icon-image" src={`https://cdn.simpleicons.org/${item.icon}/${item.color}`} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none'; }}/>}</span><span>{item.name}</span></span>)}</div></article>)}</div>
       </section>
-
-      <section className="cert-section section-wrap" id="certifications">
+        <section className="cert-section section-wrap" id="certifications">
         <div className="section-heading"><div><p className="eyebrow">LEARNING & RECOGNITION</p><h2>Certifications<span>.</span></h2></div><p className="section-note">Courses completed and<br/>community recognition.</p></div>
         <div className="certificate-grid">{certifications.map((certificate) => <article className="certificate-card" key={certificate.name}>
           <div className={`certificate-image certificate-${certificate.art}`}>{certificate.image ? <a className="certificate-preview-link" href={certificate.file} target="_blank" rel="noreferrer" aria-label={`Open ${certificate.name} certificate`}><img className="certificate-photo" src={certificate.image} alt={`${certificate.name} certificate`} loading="lazy"/></a> : <div className="certificate-frame"><span className="certificate-stamp">aws</span><span className="certificate-rule"/><span className="certificate-image-hint">Core team member badge</span></div>}</div>
           <div className="certificate-info"><p>{certificate.issuer} · {certificate.date}</p><h3>{certificate.name}</h3>{certificate.file && <a className="certificate-link" href={certificate.file} target="_blank" rel="noreferrer">View certificate <span aria-hidden="true">↗</span></a>}</div>
         </article>)}</div>
       </section>
-
-      <section className="workshop-section section-wrap" id="workshops">
+        <section className="workshop-section section-wrap" id="workshops">
         <div className="section-heading"><div><p className="eyebrow">LEARNING & COMMUNITY</p><h2>Workshops<span>.</span></h2></div><p className="section-note">Explore the event<br/>details on Luma.</p></div>
         <article className="workshop-card"><div className="workshop-copy"><p className="eyebrow">FEATURED WORKSHOP</p><h3>Workshop</h3><p>Event details and registration are available on Luma.</p></div><a className="workshop-link" href={workshopLink} target="_blank" rel="noreferrer">Open event page <span aria-hidden="true">↗</span></a></article>
       </section>
+      </>}
 
-      <section className="work section-wrap" id="work">
-        <div className="section-heading"><div><p className="eyebrow">SELECTED PROJECTS / 2024—26</p><h2>Projects<span>.</span></h2></div><p className="section-note">Systems and concepts<br/>built with care and curiosity.</p></div>
-        <div className="gallery" aria-live="polite">
-          <div className="gallery-rail">
-            <JellyRadio
-              items={projects.map((item) => ({ value: item.name, label: item.shortName }))}
-              value={project.name}
-              onChange={(_, index) => setActiveSlide(index)}
-              ariaLabel="Select a project"
-              className="project-jelly-radio"
-              chipColor={theme === 'dark' ? '#26312b' : '#e2e9e0'}
-              activeColor={theme === 'dark' ? '#b6f36a' : '#527c32'}
-              textColor={theme === 'dark' ? '#d3ddd5' : '#35443a'}
-              activeTextColor={theme === 'dark' ? '#11170e' : '#ffffff'}
-              size="md"
-              gap={12}
-              radius={18}
-              swell={0.16}
-              barge={4}
-              shrink={0.035}
-              jelly={1}
-              bounce={0.28}
-            />
-          </div>
-          <article className="featured-project" data-active-slide={activeSlide}>
-            <ProjectVisual key={activeSlide} project={project} index={activeSlide}/>
-            <div className="project-info"><div className="project-copy"><p className="project-kicker">{project.type}</p><h3 className="project-title">{project.name}</h3><p className="project-description">{project.description}</p>{project.details && <ul className="project-details">{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>}{project.stack && <p className="project-stack"><strong>Built with</strong> {project.stack}</p>}</div><div className="project-actions">{project.url && <a className="project-live-link" href={project.url} target="_blank" rel="noreferrer">Visit live system <span aria-hidden="true">↗</span></a>}<a className="project-arrow" href="#contact" aria-label={`Discuss ${project.name}`}>↗</a></div></div>
-          </article>
-          <div className="gallery-controls"><div className="gallery-dots" aria-label="Choose project">{projects.map((item, index) => <button key={item.name} className={`gallery-dot ${index === activeSlide ? 'active' : ''}`} onClick={() => setActiveSlide(index)} aria-label={`Show project ${index + 1}: ${item.name}`} aria-current={index === activeSlide ? 'true' : undefined}/>)}</div><span className="gallery-count"><b>{String(activeSlide + 1).padStart(2, '0')}</b> / {String(projects.length).padStart(2, '0')}</span><div className="gallery-arrows"><button onClick={() => stepSlide(-1)} aria-label="Previous project">←</button><button onClick={() => stepSlide(1)} aria-label="Next project">→</button></div></div>
+      {(page === 'home' || page === 'projects') && <section className={`work section-wrap ${page === 'projects' ? 'projects-page' : 'home-projects'}`} id="work">
+        <div className="section-heading"><div><p className="eyebrow">SELECTED PROJECTS / 2024-26</p>{page === 'projects' ? <h1 className="section-page-title">Projects<span>.</span></h1> : <h2>Projects<span>.</span></h2>}</div><p className="section-note">Systems and concepts<br/>built with care and curiosity.</p></div>
+        <div className="projects-grid">
+          {projects.map((item, index) => <article className="featured-project project-grid-card" key={item.name}>
+            <ProjectVisual project={item} index={index}/>
+            <div className="project-info"><div className="project-copy"><p className="project-kicker">{item.type}</p><h3 className="project-title">{item.name}</h3><p className="project-description">{item.description}</p>{item.details && <ul className="project-details">{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>}{item.stack && <p className="project-stack"><strong>Built with</strong> {item.stack}</p>}</div><div className="project-actions">{item.url && <a className="project-live-link" href={item.url} target="_blank" rel="noreferrer">Visit live system <span aria-hidden="true">&rarr;</span></a>}<a className="project-arrow" href="#contact" aria-label={`Discuss ${item.name}`}>&rarr;</a></div></div>
+          </article>)}
         </div>
-      </section>
+      </section>}
 
       <section className="contact section-wrap" id="contact"><p className="eyebrow"><span className="live-dot"/> NEXT QUEST: COLLABORATION</p><div className="contact-row"><h2>Have a good<br/>one in <em>mind?</em></h2><button className="contact-link" type="button" onClick={() => setChatOpen(true)}>LET’S TALK</button></div><div className="contact-details"><a href="tel:+639225910755"><ContactLogo type="phone"/><span className="contact-detail-label">PHONE</span><strong>0922 591 0755</strong></a><a href="https://www.facebook.com/search/top/?q=Tristan%20Obeso" target="_blank" rel="noreferrer"><ContactLogo type="facebook"/><span className="contact-detail-label">FACEBOOK</span><strong>Tristan Obeso ↗</strong></a><a href="https://www.linkedin.com/search/results/people/?keywords=Tristan%20Obeso" target="_blank" rel="noreferrer"><ContactLogo type="linkedin"/><span className="contact-detail-label">LINKEDIN</span><strong>Tristan Obeso ↗</strong></a><a href="https://www.instagram.com/trstanobso/" target="_blank" rel="noreferrer"><ContactLogo type="instagram"/><span className="contact-detail-label">INSTAGRAM</span><strong>@trstanobso ↗</strong></a><a href="mailto:tristanobeso@gmail.com"><ContactLogo type="email"/><span className="contact-detail-label">EMAIL</span><strong>tristanobeso@gmail.com ↗</strong></a></div><div className="contact-foot"><span>TRISTAN OBESO © <span id="year">2026</span></span><span>BUILT WITH INTENTION · GMT+8</span><a href="#home">BACK TO TOP ↑</a></div></section>
     </main>
