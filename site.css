@@ -189,3 +189,58 @@ html[data-theme="dark"] .featured-project{border-color:rgba(255,255,255,.1);box-
 
 /* Keep the landing view focused on the name and place actions after About. */
 .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center}.hero-stage{width:100%;height:auto;min-height:min(68svh,640px);display:flex;align-items:center}.hero-copy{width:100%;padding:0;text-align:center}.hero h1{font-size:clamp(72px,16vw,190px);line-height:.9;letter-spacing:-.09em;margin:0}.hero-outline{display:none}.about{grid-template-columns:minmax(220px,340px) minmax(0,1fr)}.about-actions{display:flex;align-items:center;gap:14px;padding-top:24px;padding-bottom:8px}.about-actions .primary-link,.about-actions .resume-link{min-height:46px}@media(max-width:760px){.hero-stage{min-height:min(68svh,600px)}.about{grid-template-columns:minmax(190px,280px) minmax(0,1fr)}}@media(max-width:520px){.hero-stage{min-height:min(64svh,520px)}.hero h1{font-size:clamp(72px,20vw,112px)}.about-actions{gap:10px;flex-wrap:wrap}.about-actions .primary-link,.about-actions .resume-link{font-size:11px;padding:0 14px}}
+
+/* Calm monochrome layout inspired by the supplied portfolio reference. */
+html[data-theme="dark"]{--bg:#0a0a0a;--panel:#111111;--ink:#fafafa;--muted:#a3a3a3;--line:#262626;--accent:#fafafa}
+html[data-theme="light"]{--bg:#ffffff;--panel:#ffffff;--ink:#0a0a0a;--muted:#737373;--line:#e5e5e5;--accent:#0a0a0a}
+body{background:var(--bg);color:var(--ink)}
+.site-background{opacity:.09}
+html:before{content:"";position:fixed;z-index:30;pointer-events:none;top:0;left:0;right:0;height:8px;background:var(--bg);border-bottom:1px solid var(--line)}
+body:before,body:after{content:"";position:fixed;z-index:30;pointer-events:none;top:0;bottom:0;width:8px;background:var(--bg)}
+body:before{left:0;border-right:1px solid var(--line)}
+body:after{right:0;border-left:1px solid var(--line)}
+.topbar{top:22px;width:min(980px,calc(100% - 48px));height:58px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.brand-mark{background:var(--ink);color:var(--bg)}
+.brand-mark span{color:inherit}
+.brand-name{font:600 10px var(--body);letter-spacing:.035em;color:var(--ink)}
+.main-nav{position:static;left:auto;transform:none;gap:4px}
+.main-nav a{padding:9px 15px;border-radius:999px;color:var(--muted);font:500 13px var(--body);letter-spacing:0;text-transform:none;transition:background .2s,color .2s}
+.main-nav a:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.nav-actions{gap:6px}
+.theme-toggle,.hire-button{height:36px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);box-shadow:none}
+.theme-toggle{width:36px}
+.hire-button{padding:0 16px;font:500 13px var(--body);letter-spacing:0;text-transform:none}
+.theme-toggle:hover,.hire-button:hover{border-color:color-mix(in srgb,var(--ink) 26%,var(--line));background:color-mix(in srgb,var(--ink) 5%,var(--bg));color:var(--ink)}
+.section-wrap{max-width:1160px}
+.hero{max-width:1200px;background:none}
+.hero:before,.hero:after{display:none}
+.hero h1{color:var(--ink)}
+.about{border:1px solid var(--line);border-radius:28px;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.about-content h2,.section-heading h2,.contact h2{letter-spacing:-.055em}
+.about-content>p{color:var(--muted)}
+.about-full-name{color:var(--ink)!important}
+.profile-card.about-profile-card .profile-card__body{border:1px solid var(--line);border-radius:24px;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.12);backdrop-filter:none;-webkit-backdrop-filter:none}
+.profile-card.about-profile-card .profile-card__tile{border-radius:18px;box-shadow:none}
+.profile-card.about-profile-card .profile-card__footer{padding-top:8px;padding-bottom:8px}
+.about-actions{gap:12px}
+.featured-project,.workshop-card,.language-card,.skill-group,.certificate-card{border-color:var(--line);background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.08);backdrop-filter:none;-webkit-backdrop-filter:none}
+.featured-project{border-radius:26px}
+.project-visual{border-radius:18px;box-shadow:none}
+.gallery-controls{border-color:var(--line);background:var(--bg);box-shadow:none}
+.language-card,.skill-group,.certificate-card,.workshop-card{border-radius:20px}
+.contact-details{border-color:var(--line)}
+.contact-details a{border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:none}
+.contact-details a:hover{border-color:color-mix(in srgb,var(--ink) 26%,var(--line));background:color-mix(in srgb,var(--ink) 4%,var(--panel));transform:translateY(-2px)}
+.contact-foot{border-color:var(--line)}
+.chat-box{border-color:var(--line);background:var(--panel);box-shadow:0 24px 72px rgba(0,0,0,.24)}
+:is(.theme-toggle,.hire-button,.primary-link,.resume-link,.profile-card__contact,.workshop-link,.project-live-link,.project-arrow,.certificate-link,.contact-link,.send-message,.chat-close,.gallery-arrows button){border:1px solid var(--line);border-radius:12px;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 1px 2px rgba(0,0,0,.08);color:var(--ink);text-shadow:none;transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s}
+:is(.theme-toggle,.hire-button,.primary-link,.resume-link,.profile-card__contact,.workshop-link,.project-live-link,.project-arrow,.certificate-link,.contact-link,.send-message,.chat-close,.gallery-arrows button):hover{border-color:color-mix(in srgb,var(--ink) 24%,var(--line));background:color-mix(in srgb,var(--ink) 6%,var(--bg));box-shadow:0 5px 16px rgba(0,0,0,.09);transform:translateY(-1px)}
+.primary-link,.contact-link{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.primary-link span,.contact-link span{color:var(--bg)}
+.primary-link:hover,.contact-link:hover{border-color:color-mix(in srgb,var(--ink) 84%,var(--bg));background:color-mix(in srgb,var(--ink) 84%,var(--bg));color:var(--bg)}
+.project-arrow,.gallery-arrows button{border-radius:999px}
+.gallery-dot{border:0;box-shadow:none}
+.project-jelly-radio .jelly-radio__skin{border:1px solid var(--line);box-shadow:none}
+@media(max-width:850px){html:before,body:before,body:after{display:none}}
+@media(max-width:760px){.topbar{top:14px;width:calc(100% - 28px);height:56px;padding:5px 8px}.main-nav{gap:0}.main-nav a{padding:8px 10px;font-size:12px}}
+@media(max-width:520px){.topbar{top:10px;height:52px;width:calc(100% - 20px);padding:4px 7px}.brand{gap:6px}.brand-mark{width:30px;height:30px}.brand-name{font-size:8px}.main-nav a{padding:7px 7px;font-size:10px}.nav-actions{gap:4px}.theme-toggle{width:32px;height:32px}.hire-button{height:32px;padding:0 10px;font-size:10px}.about{border-radius:22px}}
