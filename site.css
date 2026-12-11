@@ -175,3 +175,11 @@ html[data-theme="dark"] :is(.theme-toggle,.hire-button,.primary-link,.resume-lin
 .featured-project{padding:14px;border:1px solid color-mix(in srgb,var(--line),transparent 12%);border-radius:34px;background:var(--panel);box-shadow:0 24px 70px rgba(29,29,31,.12),inset 0 1px 0 rgba(255,255,255,.7);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}.project-visual{border-radius:24px}.project-info{padding:25px 12px 14px}.gallery-controls{margin-top:14px;padding:0 16px;border:1px solid color-mix(in srgb,var(--line),transparent 12%);border-radius:20px;background:color-mix(in srgb,var(--panel),transparent 4%);box-shadow:0 10px 28px rgba(29,29,31,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 html[data-theme="dark"] .featured-project{border-color:rgba(255,255,255,.1);box-shadow:0 24px 70px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08)}html[data-theme="dark"] .gallery-controls{box-shadow:0 10px 28px rgba(0,0,0,.25)}
 @media(max-width:520px){.featured-project{padding:9px;border-radius:26px}.project-visual{border-radius:19px}.project-info{padding:18px 7px 8px}.gallery-controls{padding:0 12px;border-radius:16px}}
+
+/* JellyRadio replaces the project selector rail. */
+.gallery-rail{height:90px;margin-bottom:0;overflow:visible}
+.project-jelly-radio{justify-content:center;max-width:100%;--jr-pad-x:18px}
+.project-jelly-radio .jelly-radio__skin{font-family:var(--body);font-size:12px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.project-jelly-radio .jelly-radio__chip:focus-visible .jelly-radio__skin{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:520px){.gallery-rail{height:78px;overflow-x:auto;justify-content:flex-start}.project-jelly-radio{justify-content:flex-start;min-width:max-content}}
+.project-jelly-radio .jelly-radio__chip{border:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:inherit;text-shadow:none;overflow:visible}.project-jelly-radio .jelly-radio__chip:hover{border:0;box-shadow:none}

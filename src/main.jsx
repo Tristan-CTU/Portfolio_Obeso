@@ -2,12 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import ProfileCard from './ProfileCard';
 import LetterGlitch from './LetterGlitch';
+import JellyRadio from './JellyRadio';
 import '../styles.css';
 
 const projects = [
-  { name: 'SKEDYUL', type: '01 / ACADEMIC SCHEDULING SYSTEM', description: 'A web and mobile academic scheduling system developed as a capstone for CTU CCICT, with dedicated portals for administrators, department chairs, deans, and faculty.', word: 'SKEDYUL', lineOne: 'Schedules', lineTwo: 'in sync.', tags: 'LARAVEL / PHP / MYSQL', year: 'CTU CCICT', image: '/images/skedyul-preview.png', url: 'https://skedyul-production-jblkxy.laravel.cloud/', stack: 'Laravel / PHP / MySQL', details: ['Built an interactive Schedule Plotter with per-section tabs, draft saving, undo and redo, and a live summary panel.', 'Created a Program-by-Section planning view with year, section, and semester filters.', 'Prepared technical documentation, including a risk management and monitoring plan.'] },
-  { name: 'Obeso Medical Clinic Management System', type: '02 / HEALTHCARE MANAGEMENT', description: 'A full-stack clinic management platform with role-restricted access, patient queue management, prescription PDFs, and an AI-powered prediction service.', word: 'OBESO', lineOne: 'Care,', lineTwo: 'coordinated.', tags: 'PHP / MYSQL / FLASK', year: 'CLINIC SYSTEM', stack: 'PHP / MySQL / Python (Flask) / Bootstrap 5', details: ['Implemented session-based access controls and a responsive interface.', 'Added real-time patient queue management and automated prescription PDF generation with dompdf.', 'Deployed an AI prediction service built with Flask on Render.'] },
-  { name: 'BioBridge Medical Center', type: '03 / HOSPITAL MANAGEMENT & BOOKING', description: 'A co-developed hospital management and appointment booking system with separate patient, doctor, and staff portals.', word: 'BIOBRIDGE', lineOne: 'Better', lineTwo: 'connected care.', tags: 'PHP / MYSQL / JAVASCRIPT', year: 'GROUP PROJECT', stack: 'PHP / MySQL / Bootstrap 5 / Tailwind CSS / JavaScript', details: ['Built appointment booking with status tracking and doctor schedule management.', 'Added medical record handling for doctors and staff.', 'Implemented staff management for doctors, specializations, services, and payment methods and statuses; deployed on Heroku.'] },
+  { name: 'SKEDYUL', shortName: 'SKEDYUL', type: '01 / ACADEMIC SCHEDULING SYSTEM', description: 'A web and mobile academic scheduling system developed as a capstone for CTU CCICT, with dedicated portals for administrators, department chairs, deans, and faculty.', word: 'SKEDYUL', lineOne: 'Schedules', lineTwo: 'in sync.', tags: 'LARAVEL / PHP / MYSQL', year: 'CTU CCICT', image: '/images/skedyul-preview.png', url: 'https://skedyul-production-jblkxy.laravel.cloud/', stack: 'Laravel / PHP / MySQL', details: ['Built an interactive Schedule Plotter with per-section tabs, draft saving, undo and redo, and a live summary panel.', 'Created a Program-by-Section planning view with year, section, and semester filters.', 'Prepared technical documentation, including a risk management and monitoring plan.'] },
+  { name: 'Obeso Medical Clinic Management System', shortName: 'Obeso Clinic', type: '02 / HEALTHCARE MANAGEMENT', description: 'A full-stack clinic management platform with role-restricted access, patient queue management, prescription PDFs, and an AI-powered prediction service.', word: 'OBESO', lineOne: 'Care,', lineTwo: 'coordinated.', tags: 'PHP / MYSQL / FLASK', year: 'CLINIC SYSTEM', stack: 'PHP / MySQL / Python (Flask) / Bootstrap 5', details: ['Implemented session-based access controls and a responsive interface.', 'Added real-time patient queue management and automated prescription PDF generation with dompdf.', 'Deployed an AI prediction service built with Flask on Render.'] },
+  { name: 'BioBridge Medical Center', shortName: 'BioBridge', type: '03 / HOSPITAL MANAGEMENT & BOOKING', description: 'A co-developed hospital management and appointment booking system with separate patient, doctor, and staff portals.', word: 'BIOBRIDGE', lineOne: 'Better', lineTwo: 'connected care.', tags: 'PHP / MYSQL / JAVASCRIPT', year: 'GROUP PROJECT', stack: 'PHP / MySQL / Bootstrap 5 / Tailwind CSS / JavaScript', details: ['Built appointment booking with status tracking and doctor schedule management.', 'Added medical record handling for doctors and staff.', 'Implemented staff management for doctors, specializations, services, and payment methods and statuses; deployed on Heroku.'] },
 ];
 
 const languages = [
@@ -65,7 +66,7 @@ function ContactLogo({ type }) {
 
 function App() {
   const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem('portfolio-theme') ?? 'light'; }
+    try { return localStorage.getItem('portfolio-theme') ?? 'dark'; }
     catch { return 'light'; }
   });
   const [activeSlide, setActiveSlide] = useState(0);
@@ -87,7 +88,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (!('IntersectionObserver' in window) ?? window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const targets = document.querySelectorAll('.section-heading, .featured-project, .about-content, .contact-row, .contact-details');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -201,8 +202,26 @@ function App() {
       <section className="work section-wrap" id="work">
         <div className="section-heading"><div><p className="eyebrow">SELECTED PROJECTS / 2024—26</p><h2>Projects<span>.</span></h2></div><p className="section-note">Systems and concepts<br/>built with care and curiosity.</p></div>
         <div className="gallery" aria-live="polite">
-          <div className="gallery-rail" aria-label="Project selection">
-            {projects.map((item, index) => <button key={item.name} className={`rail-card rail-${['one','two','three'][index]}`} onClick={() => setActiveSlide(index)} aria-label={`Show ${item.name} project`} aria-pressed={index === activeSlide}><span className="rail-art"><b>{item.word}</b><i>{item.tags}</i></span></button>)}
+          <div className="gallery-rail">
+            <JellyRadio
+              items={projects.map((item) => ({ value: item.name, label: item.shortName }))}
+              value={project.name}
+              onChange={(_, index) => setActiveSlide(index)}
+              ariaLabel="Select a project"
+              className="project-jelly-radio"
+              chipColor={theme === 'dark' ? '#26312b' : '#e2e9e0'}
+              activeColor={theme === 'dark' ? '#b6f36a' : '#527c32'}
+              textColor={theme === 'dark' ? '#d3ddd5' : '#35443a'}
+              activeTextColor={theme === 'dark' ? '#11170e' : '#ffffff'}
+              size="md"
+              gap={12}
+              radius={18}
+              swell={0.16}
+              barge={4}
+              shrink={0.035}
+              jelly={1}
+              bounce={0.28}
+            />
           </div>
           <article className="featured-project" data-active-slide={activeSlide}>
             <ProjectVisual key={activeSlide} project={project} index={activeSlide}/>
