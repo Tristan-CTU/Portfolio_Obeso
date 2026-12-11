@@ -167,7 +167,7 @@ function App() {
     </div>
     <header className="topbar flex items-center">
       <a className="brand" href="/" onClick={(event) => navigateTo(event, '/')} aria-label="Tristan Obeso home"><span className="brand-mark">T<span>O</span></span><span className="brand-name">TRISTAN OBESO</span></a>
-      <nav className="main-nav" aria-label="Main navigation"><a href="/" onClick={(event) => navigateTo(event, '/')} aria-current={page === 'home' ? 'page' : undefined}>Home</a><a href="/projects" onClick={(event) => navigateTo(event, '/projects')} aria-current={page === 'projects' ? 'page' : undefined}>Projects</a><a href="/about" onClick={(event) => navigateTo(event, '/about')} aria-current={page === 'about' ? 'page' : undefined}>About</a><a href="#contact">Contact</a></nav>
+      <nav className="main-nav" aria-label="Main navigation"><a href="/" onClick={(event) => navigateTo(event, '/')} aria-current={page === 'home' ? 'page' : undefined}>Home</a><a href="/projects" onClick={(event) => navigateTo(event, '/projects')} aria-current={page === 'projects' ? 'page' : undefined}>Projects</a><a href="/about" onClick={(event) => navigateTo(event, '/about')} aria-current={page === 'about' ? 'page' : undefined}>About</a></nav>
       <div className="nav-actions flex items-center"><button className="theme-toggle" type="button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} aria-pressed={theme === 'light'}><span className="theme-icon" aria-hidden="true">{theme === 'dark' ? '☼' : '☾'}</span></button><button className="hire-button" type="button" onClick={() => setChatOpen(true)}>Let’s talk</button></div>
     </header>
 
@@ -201,10 +201,12 @@ function App() {
         <div className="about-actions section-wrap"><a className="primary-link" href="/projects" onClick={(event) => navigateTo(event, '/projects')}>Explore my work <span>↓</span></a><a className="resume-link" href="/Tristan_Obeso_Resume.pdf" download="Tristan_Obeso_Resume.pdf">Download resume <span>↓</span></a></div>
         <section className="skills-section section-wrap" id="skills">
         <div className="section-heading"><div><p className="eyebrow">TOOLS IN MY TOOLKIT</p><h2>Technical skills<span>.</span></h2></div><p className="section-note">Languages, frameworks,<br/>and ways I like to build.</p></div>
+        <div className="skills-collection">
         <div className="language-grid" aria-label="Programming languages">
           {languages.map((language) => <article className="language-card" key={language.name}><div className="language-logo"><img src={`https://cdn.simpleicons.org/${language.icon}/${language.color}`} alt={`${language.name} logo`} loading="lazy"/></div><h3>{language.name}</h3></article>)}
         </div>
         <div className="skill-groups">{skillGroups.map((group) => <article className="skill-group" key={group.title}><h3>{group.title}</h3><div className="skill-pills">{group.items.map((item) => <span className="skill-pill" key={item.name}><span className="skill-icon" aria-hidden="true"><span className="skill-icon-fallback">{item.mark}</span>{item.icon && <img className="skill-icon-image" src={`https://cdn.simpleicons.org/${item.icon}/${item.color}`} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none'; }}/>}</span><span>{item.name}</span></span>)}</div></article>)}</div>
+        </div>
       </section>
         <section className="cert-section section-wrap" id="certifications">
         <div className="section-heading"><div><p className="eyebrow">LEARNING & RECOGNITION</p><h2>Certifications<span>.</span></h2></div><p className="section-note">Courses completed and<br/>community recognition.</p></div>
