@@ -5,9 +5,9 @@ import LetterGlitch from './LetterGlitch';
 import '../styles.css';
 
 const projects = [
-  { name: 'SKEDYUL', type: '01 / ACADEMIC SCHEDULING · WEB & ANDROID', description: 'A scheduling system for CTU Main Campus’s College of Computer, Information and Communications Technology. It helps chairpersons assign faculty loads and build class schedules while catching overloads and conflicts before saving.', word: 'SKEDYUL', tags: 'LARAVEL · POSTGRESQL · ANDROID', year: 'CTU MAIN CAMPUS', image: '/images/skedyul-preview.png', url: 'https://skedyul-production-jblkxy.laravel.cloud/', stack: 'Laravel · PostgreSQL on Supabase · Android app', details: ['Checks faculty subject assignments against a 30-hour weekly teaching limit.', 'Blocks schedule overlaps across teachers, rooms and sections for morning and evening classes.', 'Routes drafts to the Dean for approval or revision; faculty view approved loads and schedules and receive change notifications.', 'Provides role-based access for administrators, the Dean, chairpersons and faculty, plus PDF and Excel reports.', 'Evaluated by college respondents against ISO/IEC 25010:2023.'] },
-  { name: 'Fieldnotes', type: '02 / DIGITAL PRODUCT · DEVELOPMENT', description: 'A friendly garden journal built to help small ideas take root.', word: 'fieldnotes', lineOne: 'Good things', lineTwo: 'grow here.', tags: 'A COMMUNITY GARDEN JOURNAL', year: 'EST. 2024' },
-  { name: 'Signal', type: '03 / PRODUCT DESIGN · INTERACTION', description: 'A focused listening experience that makes finding new music feel like play.', word: 'signal', lineOne: 'Find your', lineTwo: 'frequency.', tags: 'TUNE IN · DISCOVER MORE', year: 'CONCEPT / 2026' },
+  { name: 'SKEDYUL', type: '01 / ACADEMIC SCHEDULING SYSTEM', description: 'A web and mobile academic scheduling system developed as a capstone for CTU CCICT, with dedicated portals for administrators, department chairs, deans, and faculty.', word: 'SKEDYUL', lineOne: 'Schedules', lineTwo: 'in sync.', tags: 'LARAVEL / PHP / MYSQL', year: 'CTU CCICT', image: '/images/skedyul-preview.png', url: 'https://skedyul-production-jblkxy.laravel.cloud/', stack: 'Laravel / PHP / MySQL', details: ['Built an interactive Schedule Plotter with per-section tabs, draft saving, undo and redo, and a live summary panel.', 'Created a Program-by-Section planning view with year, section, and semester filters.', 'Prepared technical documentation, including a risk management and monitoring plan.'] },
+  { name: 'Obeso Medical Clinic Management System', type: '02 / HEALTHCARE MANAGEMENT', description: 'A full-stack clinic management platform with role-restricted access, patient queue management, prescription PDFs, and an AI-powered prediction service.', word: 'OBESO', lineOne: 'Care,', lineTwo: 'coordinated.', tags: 'PHP / MYSQL / FLASK', year: 'CLINIC SYSTEM', stack: 'PHP / MySQL / Python (Flask) / Bootstrap 5', details: ['Implemented session-based access controls and a responsive interface.', 'Added real-time patient queue management and automated prescription PDF generation with dompdf.', 'Deployed an AI prediction service built with Flask on Render.'] },
+  { name: 'BioBridge Medical Center', type: '03 / HOSPITAL MANAGEMENT & BOOKING', description: 'A co-developed hospital management and appointment booking system with separate patient, doctor, and staff portals.', word: 'BIOBRIDGE', lineOne: 'Better', lineTwo: 'connected care.', tags: 'PHP / MYSQL / JAVASCRIPT', year: 'GROUP PROJECT', stack: 'PHP / MySQL / Bootstrap 5 / Tailwind CSS / JavaScript', details: ['Built appointment booking with status tracking and doctor schedule management.', 'Added medical record handling for doctors and staff.', 'Implemented staff management for doctors, specializations, services, and payment methods and statuses; deployed on Heroku.'] },
 ];
 
 const languages = [
@@ -65,7 +65,7 @@ function ContactLogo({ type }) {
 
 function App() {
   const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem('portfolio-theme') || 'light'; }
+    try { return localStorage.getItem('portfolio-theme') ?? 'light'; }
     catch { return 'light'; }
   });
   const [activeSlide, setActiveSlide] = useState(0);
@@ -87,7 +87,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!('IntersectionObserver' in window) ?? window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const targets = document.querySelectorAll('.section-heading, .featured-project, .about-content, .contact-row, .contact-details');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -152,7 +152,7 @@ function App() {
     <main id="home">
       <section className="hero">
         <div className="hero-stage">
-          <div className="hero-copy"><h1>Hi, I&apos;m<br/>Tristan Menver<br/>Neil E. Obeso</h1><p className="hero-description">I turn curious ideas into thoughtful digital experiences — with a player’s instinct for discovery and a builder’s eye for detail.</p><div className="hero-actions"><a className="primary-link" href="#work">Explore my work <span>↓</span></a><a className="resume-link" href="/resume.pdf" download="Tristan-Obeso-Resume.pdf">Resume <span>↓</span></a></div></div>
+          <div className="hero-copy"><h1>Hi, I&apos;m<br/>Tristan Menver<br/>Neil E. Obeso</h1><p className="hero-description">Developer and Information Systems student building full-stack web, mobile, and AI-integrated systems.</p><div className="hero-actions"><a className="primary-link" href="#work">Explore my work <span>↓</span></a><a className="resume-link" href="/Tristan_Obeso_Resume.pdf" download="Tristan_Obeso_Resume.pdf">Download resume <span>↓</span></a></div></div>
           <ProfileCard
             className="portrait-profile-card"
             name="Tristan Obeso"
@@ -175,7 +175,7 @@ function App() {
         </div>
       </section>
 
-      <section className="about section-wrap" id="about"><div className="about-label"><p className="eyebrow">ABOUT ME</p><span>ABOUT / 001</span></div><div className="about-content"><h2>A little about <em>me.</em></h2><p>I’ll add more about myself here soon.</p></div></section>
+      <section className="about section-wrap" id="about"><div className="about-label"><p className="eyebrow">ABOUT ME</p><span>ABOUT / 001</span></div><div className="about-content"><h2>A little about <em>me.</em></h2><p>I am a Bachelor of Science in Information Systems student at Cebu Technological University Main Campus, graduating in 2027. I enjoy building practical software, from full-stack web platforms to mobile apps and AI-integrated systems. In team projects, I work across the development lifecycle, contribute to planning and documentation, and focus on delivering useful solutions.</p><p>Outside of development, I enjoy working out, playing games, hiking, jogging, and reading manhwa.</p></div></section>
 
       <section className="skills-section section-wrap" id="skills">
         <div className="section-heading"><div><p className="eyebrow">TOOLS IN MY TOOLKIT</p><h2>Technical skills<span>.</span></h2></div><p className="section-note">Languages, frameworks,<br/>and ways I like to build.</p></div>
@@ -208,7 +208,7 @@ function App() {
             <ProjectVisual key={activeSlide} project={project} index={activeSlide}/>
             <div className="project-info"><div className="project-copy"><p className="project-kicker">{project.type}</p><h3 className="project-title">{project.name}</h3><p className="project-description">{project.description}</p>{project.details && <ul className="project-details">{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>}{project.stack && <p className="project-stack"><strong>Built with</strong> {project.stack}</p>}</div><div className="project-actions">{project.url && <a className="project-live-link" href={project.url} target="_blank" rel="noreferrer">Visit live system <span aria-hidden="true">↗</span></a>}<a className="project-arrow" href="#contact" aria-label={`Discuss ${project.name}`}>↗</a></div></div>
           </article>
-          <div className="gallery-controls"><div className="gallery-dots" aria-label="Choose project">{projects.map((item, index) => <button key={item.name} className={`gallery-dot ${index === activeSlide ? 'active' : ''}`} onClick={() => setActiveSlide(index)} aria-label={`Show project ${index + 1}: ${item.name}`} aria-current={index === activeSlide ? 'true' : undefined}/>)}</div><span className="gallery-count"><b>{String(activeSlide + 1).padStart(2, '0')}</b> / 03</span><div className="gallery-arrows"><button onClick={() => stepSlide(-1)} aria-label="Previous project">←</button><button onClick={() => stepSlide(1)} aria-label="Next project">→</button></div></div>
+          <div className="gallery-controls"><div className="gallery-dots" aria-label="Choose project">{projects.map((item, index) => <button key={item.name} className={`gallery-dot ${index === activeSlide ? 'active' : ''}`} onClick={() => setActiveSlide(index)} aria-label={`Show project ${index + 1}: ${item.name}`} aria-current={index === activeSlide ? 'true' : undefined}/>)}</div><span className="gallery-count"><b>{String(activeSlide + 1).padStart(2, '0')}</b> / {String(projects.length).padStart(2, '0')}</span><div className="gallery-arrows"><button onClick={() => stepSlide(-1)} aria-label="Previous project">←</button><button onClick={() => stepSlide(1)} aria-label="Next project">→</button></div></div>
         </div>
       </section>
 
