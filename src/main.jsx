@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { flushSync } from 'react-dom';
 import ProfileCard from './ProfileCard';
 import LetterGlitch from './LetterGlitch';
 import '../styles.css';
@@ -89,6 +90,35 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const toggleTheme = (event) => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    const root = document.documentElement;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || typeof document.startViewTransition !== 'function') {
+      setTheme(nextTheme);
+      return;
+    }
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+    root.style.setProperty('--theme-cx', `${cx}px`);
+    root.style.setProperty('--theme-cy', `${cy}px`);
+    root.style.setProperty('--theme-r', `${radius}px`);
+    root.dataset.themeAnim = '1';
+
+    const transition = document.startViewTransition(() => {
+      flushSync(() => setTheme(nextTheme));
+    });
+    transition.finished.finally(() => {
+      delete root.dataset.themeAnim;
+      root.style.removeProperty('--theme-cx');
+      root.style.removeProperty('--theme-cy');
+      root.style.removeProperty('--theme-r');
+    });
+  };
+
   useEffect(() => {
     const handlePopState = () => {
       setPage(getCurrentPage());
@@ -168,7 +198,7 @@ function App() {
     <header className="topbar flex items-center">
       <a className="brand" href="/" onClick={(event) => navigateTo(event, '/')} aria-label="Tristan Obeso home"><span className="brand-mark">T<span>O</span></span><span className="brand-name">TRISTAN OBESO</span></a>
       <nav className="main-nav" aria-label="Main navigation"><a href="/" onClick={(event) => navigateTo(event, '/')} aria-current={page === 'home' ? 'page' : undefined}>Home</a><a href="/projects" onClick={(event) => navigateTo(event, '/projects')} aria-current={page === 'projects' ? 'page' : undefined}>Projects</a><a href="/about" onClick={(event) => navigateTo(event, '/about')} aria-current={page === 'about' ? 'page' : undefined}>About</a></nav>
-      <div className="nav-actions flex items-center"><button className="theme-toggle" type="button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} aria-pressed={theme === 'light'}><span className="theme-icon" aria-hidden="true">{theme === 'dark' ? '☼' : '☾'}</span></button><button className="hire-button" type="button" onClick={() => setChatOpen(true)}>Let’s talk</button></div>
+      <div className="nav-actions flex items-center"><button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} aria-pressed={theme === 'light'}><span className="theme-icon" aria-hidden="true">{theme === 'dark' ? '☼' : '☾'}</span></button><button className="hire-button" type="button" onClick={() => setChatOpen(true)}>Let’s talk</button></div>
     </header>
 
     <main id="home">
@@ -180,7 +210,7 @@ function App() {
       </section>}
 
       {page === 'about' && <>
-        <section className="about section-wrap" id="about"><ProfileCard
+        <section className="about section-wrap" id="about"><div className="about-profile-column"><ProfileCard
         className="about-profile-card"
         name="Tristan"
         title="Creative Developer"
@@ -197,9 +227,8 @@ function App() {
         enableTilt
         intro
         onContactClick={() => setChatOpen(true)}
-      /><div className="about-content"><h1>A little about <em>me.</em></h1><p className="about-full-name">Tristan Menver Neil E. Obeso</p><p>I am a Bachelor of Science in Information Systems student at Cebu Technological University Main Campus, graduating in 2027. I enjoy building practical software, from full-stack web platforms to mobile apps and AI-integrated systems. In team projects, I work across the development lifecycle, contribute to planning and documentation, and focus on delivering useful solutions.</p><p>Outside of development, I enjoy working out, playing games, hiking, jogging, and reading manhwa.</p></div></section>
-        <div className="about-actions section-wrap"><a className="primary-link" href="/projects" onClick={(event) => navigateTo(event, '/projects')}>Explore my work <span>↓</span></a><a className="resume-link" href="/Tristan_Obeso_Resume.pdf" download="Tristan_Obeso_Resume.pdf">Download resume <span>↓</span></a></div>
-        <section className="skills-section section-wrap" id="skills">
+      /><div className="about-actions"><a className="primary-link" href="/projects" onClick={(event) => navigateTo(event, '/projects')}>Explore my work <span>&darr;</span></a><a className="resume-link" href="/Tristan_Obeso_Resume.pdf" download="Tristan_Obeso_Resume.pdf">Download resume <span>&darr;</span></a></div></div><div className="about-content"><h1>A little about <em>me.</em></h1><p className="about-full-name">Tristan Menver Neil E. Obeso</p><p>I am a Bachelor of Science in Information Systems student at Cebu Technological University Main Campus, graduating in 2027. I enjoy building practical software, from full-stack web platforms to mobile apps and AI-integrated systems. In team projects, I work across the development lifecycle, contribute to planning and documentation, and focus on delivering useful solutions.</p><p>Outside of development, I enjoy working out, playing games, hiking, jogging, and reading manhwa.</p></div></section>
+<section className="skills-section section-wrap" id="skills">
         <div className="section-heading"><div><p className="eyebrow">TOOLS IN MY TOOLKIT</p><h2>Technical skills<span>.</span></h2></div><p className="section-note">Languages, frameworks,<br/>and ways I like to build.</p></div>
         <div className="skills-collection">
         <div className="language-grid" aria-label="Programming languages">

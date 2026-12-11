@@ -284,3 +284,19 @@ body:after{right:0;border-left:1px solid var(--line)}
 .skill-icon{display:none}
 @media(max-width:760px){.about{width:calc(100% - 32px);margin-top:106px}}
 @media(max-width:520px){.about{width:calc(100% - 24px);margin-top:86px;padding:30px 20px}.skills-collection{padding:16px;border-radius:20px}}
+.about-profile-column{display:flex;width:100%;flex-direction:column;align-items:center;gap:16px}
+.profile-card.about-profile-card{align-self:center;margin:0}
+.about-profile-column .about-actions{width:100%;max-width:340px;margin:0;padding:0;justify-content:center;gap:8px}
+.about-profile-column .about-actions a{flex:1 1 145px;justify-content:center;gap:10px;padding-left:12px;padding-right:12px;white-space:nowrap}
+@media(max-width:520px){.about-profile-column{gap:14px}.about-profile-column .about-actions{max-width:320px;gap:8px}}
+
+/* Circular theme reveal matching the supplied reference. */
+::view-transition-old(root),
+::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html[data-theme-anim="1"]::view-transition-old(root){z-index:0}
+html[data-theme-anim="1"]::view-transition-new(root){z-index:1;animation:theme-reveal 700ms cubic-bezier(.22,1,.36,1) both}
+@keyframes theme-reveal{
+  from{clip-path:circle(0 at var(--theme-cx) var(--theme-cy))}
+  to{clip-path:circle(var(--theme-r) at var(--theme-cx) var(--theme-cy))}
+}
+@media(prefers-reduced-motion:reduce){html[data-theme-anim="1"]::view-transition-new(root){animation:none}}
