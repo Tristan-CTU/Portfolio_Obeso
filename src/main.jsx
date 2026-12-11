@@ -153,30 +153,29 @@ function App() {
     <main id="home">
       <section className="hero">
         <div className="hero-stage">
-          <div className="hero-copy"><h1>Hi, I&apos;m<br/>Tristan Menver<br/>Neil E. Obeso</h1><p className="hero-description">Developer and Information Systems student building full-stack web, mobile, and AI-integrated systems.</p><div className="hero-actions"><a className="primary-link" href="#work">Explore my work <span>↓</span></a><a className="resume-link" href="/Tristan_Obeso_Resume.pdf" download="Tristan_Obeso_Resume.pdf">Download resume <span>↓</span></a></div></div>
-          <ProfileCard
-            className="portrait-profile-card"
-            name="Tristan Obeso"
-            title="Creative Developer"
-            handle="tristanobeso"
-            status=""
-            contactText="Let’s talk"
-            avatarUrl="/images/tristan-obeso.png"
-            theme={theme}
-            holo={0.55}
-            glare={0.35}
-            tiltStrength={9}
-            parallax={6}
-            radius={20}
-            enableTilt
-            intro
-            onContactClick={() => setChatOpen(true)}
-          />
+          <div className="hero-copy"><h1>Hi, I&apos;m<br/>Tristan</h1><p className="hero-description">Developer and Information Systems student building full-stack web, mobile, and AI-integrated systems.</p><div className="hero-actions"><a className="primary-link" href="#work">Explore my work <span>↓</span></a><a className="resume-link" href="/Tristan_Obeso_Resume.pdf" download="Tristan_Obeso_Resume.pdf">Download resume <span>↓</span></a></div></div>
           <span className="hero-outline" aria-hidden="true">TRISTAN</span>
         </div>
       </section>
 
-      <section className="about section-wrap" id="about"><div className="about-label"><p className="eyebrow">ABOUT ME</p><span>ABOUT / 001</span></div><div className="about-content"><h2>A little about <em>me.</em></h2><p>I am a Bachelor of Science in Information Systems student at Cebu Technological University Main Campus, graduating in 2027. I enjoy building practical software, from full-stack web platforms to mobile apps and AI-integrated systems. In team projects, I work across the development lifecycle, contribute to planning and documentation, and focus on delivering useful solutions.</p><p>Outside of development, I enjoy working out, playing games, hiking, jogging, and reading manhwa.</p></div></section>
+      <section className="about section-wrap" id="about"><div className="about-label"><p className="eyebrow">ABOUT ME</p><span>ABOUT / 001</span></div><ProfileCard
+        className="about-profile-card"
+        name="Tristan"
+        title="Creative Developer"
+        handle="tristanobeso"
+        status=""
+        contactText="Let’s talk"
+        avatarUrl="/images/tristan-obeso.png"
+        theme={theme}
+        holo={0.55}
+        glare={0.35}
+        tiltStrength={9}
+        parallax={6}
+        radius={20}
+        enableTilt
+        intro
+        onContactClick={() => setChatOpen(true)}
+      /><div className="about-content"><h2>A little about <em>me.</em></h2><p className="about-full-name">Tristan Menver Neil E. Obeso</p><p>I am a Bachelor of Science in Information Systems student at Cebu Technological University Main Campus, graduating in 2027. I enjoy building practical software, from full-stack web platforms to mobile apps and AI-integrated systems. In team projects, I work across the development lifecycle, contribute to planning and documentation, and focus on delivering useful solutions.</p><p>Outside of development, I enjoy working out, playing games, hiking, jogging, and reading manhwa.</p></div></section>
 
       <section className="skills-section section-wrap" id="skills">
         <div className="section-heading"><div><p className="eyebrow">TOOLS IN MY TOOLKIT</p><h2>Technical skills<span>.</span></h2></div><p className="section-note">Languages, frameworks,<br/>and ways I like to build.</p></div>
